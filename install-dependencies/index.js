@@ -330,8 +330,8 @@ async function handle_ros(ros)
       core.startGroup('Setup ROS mirror');
       if(!is_ros2)
       {
-        await bash(`sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`);
-        await bash(`wget http://packages.ros.org/ros.key -O - | sudo apt-key add -`);
+        await bash(`wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | gpg --dearmor | sudo tee /usr/share/keyrings/ros-archive-keyring.gpg > /dev/null`);
+        await bash(`sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`);
       }
       else
       {
