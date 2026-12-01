@@ -335,8 +335,8 @@ async function handle_ros(ros)
       }
       else
       {
-        await bash(`wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | sudo apt-key add -`);
-        await bash(`sudo sh -c 'echo "deb http://packages.ros.org/ros2/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`);
+        await bash(`wget https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -O - | gpg --dearmor | sudo tee /usr/share/keyrings/ros-archive-keyring.gpg > /dev/null`);
+        await bash(`sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'`);
       }
       await bash('sudo apt-get update || true');
       core.endGroup();
